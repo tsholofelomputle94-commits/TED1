@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Executive Desk provides refined virtual assistant and business support services for professionals, entrepreneurs and growing businesses.">
+  <title>The Executive Desk | Your Business, Beautifully Supported</title>
+  <style>
+    :root {
+      --cream: #f4efe7;
+      --paper: #fbf9f5;
+      --ink: #171614;
+      --muted: #6f6a62;
+      --gold: #b18a4a;
+      --gold-light: #d6bd91;
+      --line: rgba(177,138,74,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topline { height: 4px; background: linear-gradient(90deg, var(--ink), var(--gold), var(--ink)); }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(251,249,245,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    nav {
+      max-width: 1160px; margin: auto; padding: 18px 6%;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; letter-spacing: .16em; }
+    .brand-mark {
+      width: 37px; height: 37px; border: 1px solid var(--gold); display: grid;
+      place-items: center; color: var(--gold); font-family: Georgia, serif; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    }
+    .brand-name { font-size: 11px; font-weight: 700; line-height: 1.35; }
+    .brand-name span { display: block; font-size: 8px; letter-spacing: .29em; color: var(--muted); font-weight: 500; }
+    .navlinks { display: flex; align-items: center; gap: 30px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .navlinks a { transition: color .25s ease; }
+    .navlinks a:hover { color: var(--gold); }
+    .nav-cta, .button {
+      display: inline-block; background: var(--ink); color: white; padding: 13px 21px;
+      font-size: 10px; letter-spacing: .15em; text-transform: uppercase;
+      border: 1px solid var(--ink); transition: .25s ease;
+    }
+    .nav-cta:hover, .button:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 24px; color: var(--ink); }
+    .hero {
+      min-height: 690px; display: grid; grid-template-columns: 1.1fr .9fr;
+      max-width: 1160px; margin: auto; padding: 95px 6% 100px; align-items: center; gap: 55px;
+    }
+    .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; font-weight: 700; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    h1 { font-size: clamp(52px, 6.5vw, 86px); line-height: .99; letter-spacing: -.045em; margin: 22px 0; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .hero-copy { max-width: 490px; color: var(--muted); font-size: 15px; margin-bottom: 32px; }
+    .hero-note { margin-top: 24px; font-family: Georgia, serif; font-style: italic; color: var(--muted); font-size: 14px; }
+    .hero-art {
+      min-height: 440px; position: relative; display: grid; place-items: center;
+      background: var(--cream); overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after {
+      content: ""; position: absolute; border: 1px solid var(--gold-light); border-radius: 50%;
+      width: 330px; height: 330px; animation: breathe 7s ease-in-out infinite;
+    }
+    .hero-art:after { width: 410px; height: 410px; animation-delay: -3.5s; opacity: .55; }
+    .monogram { position: relative; z-index: 1; font: 150px/.9 Georgia, serif; color: var(--ink); letter-spacing: -.12em; padding-right: 18px; }
+    .monogram small { display: block; text-align: center; font: 9px Arial, sans-serif; letter-spacing: .38em; margin-top: 25px; color: var(--gold); }
+    .corner { position: absolute; width: 70px; height: 70px; border-color: var(--gold); border-style: solid; opacity: .8; }
+    .corner.one { top: 24px; left: 24px; border-width: 1px 0 0 1px; }
+    .corner.two { bottom: 24px; right: 24px; border-width: 0 1px 1px 0; }
+    .section { padding: 105px 6%; }
+    .inner { max-width: 1060px; margin: auto; }
+    .section-heading { max-width: 650px; margin-bottom: 52px; }
+    h2 { font-size: clamp(38px, 4.5vw, 58px); line-height: 1.08; margin: 14px 0; letter-spacing: -.025em; }
+    .section-intro { color: var(--muted); max-width: 560px; }
+    .about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; align-items: center; }
+    .about-quote { border-left: 1px solid var(--gold); padding: 15px 0 15px 28px; font: italic 25px/1.45 Georgia, serif; }
+    .about-text { color: var(--muted); font-size: 14px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .service { background: var(--paper); padding: 34px 29px 38px; min-height: 235px; transition: background .3s, transform .3s; }
+    .service:hover { background: var(--cream); transform: translateY(-4px); }
+    .service-number { color: var(--gold); font: 15px Georgia, serif; }
+    .service h3 { font-size: 24px; margin: 22px 0 10px; }
+    .service p { color: var(--muted); font-size: 13px; margin: 0; }
+    .statement { background: var(--ink); color: var(--paper); text-align: center; }
+    .statement h2 { max-width: 780px; margin: 18px auto 22px; }
+    .statement p { color: #c6c0b7; max-width: 570px; margin: auto; font-size: 14px; }
+    .statement .eyebrow { color: var(--gold-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+    .contact-copy { color: var(--muted); font-size: 14px; max-width: 430px; }
+    .contact-panel { border-top: 1px solid var(--gold); padding-top: 22px; }
+    .contact-panel p { color: var(--muted); font-size: 13px; }
+    .contact-panel strong { display: block; font: 24px Georgia, serif; margin-bottom: 8px; }
+    footer { background: var(--cream); border-top: 1px solid var(--line); padding: 27px 6%; }
+    .footer-inner { max-width: 1060px; margin: auto; display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes breathe { 0%,100% { transform: scale(.96); opacity: .5; } 50% { transform: scale(1.04); opacity: 1; } }
+    @media (max-width: 760px) {
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 24px 6%; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 70px; gap: 40px; }
+      .hero-art { min-height: 330px; }
+      .monogram { font-size: 88px; }
+      .hero-art:before { width: 260px; height: 260px; }
+      .hero-art:after { width: 320px; height: 320px; }
+      .section { padding: 75px 6%; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service { min-height: auto; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <nav>
+      <a class="brand" href="#home" aria-label="The Executive Desk home">
+        <span class="brand-mark">TED</span>
+        <span class="brand-name">THE EXECUTIVE DESK<span>EXECUTIVE &amp; VIRTUAL ADMINISTRATIVE SUPPORT</span></span>
+      </a>
+      <div class="navlinks" id="navlinks">
+        <a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Let's connect</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Professional support. Thoughtfully delivered.</div>
+        <h1>Your business,<br><em>beautifully</em><br>supported.</h1>
+        <p class="hero-copy">A trusted virtual assistant partner for busy professionals, entrepreneurs and growing businesses. We take care of the details, so you can focus on the bigger picture.</p>
+        <a class="button" href="#services">Explore our services</a>
+        <p class="hero-note">Consider it handled.</p>
+      </div>
+      <div class="hero-art reveal" aria-label="The Executive Desk monogram">
+        <span class="corner one"></span><span class="corner two"></span>
+        <div class="monogram">TED<small>THE EXECUTIVE DESK</small></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="inner about-grid">
+        <div class="reveal">
+          <div class="eyebrow">The art of getting things done</div>
+          <h2>More time for what matters.</h2>
+        </div>
+        <div class="reveal">
+          <div class="about-quote">“Behind every well-run business is thoughtful, dependable support.”</div>
+          <p class="about-text">The Executive Desk offers flexible virtual assistance designed to bring more structure, clarity and ease to your working day. From keeping schedules on track to managing the everyday administration that keeps business moving, we provide polished, reliable support with care and discretion.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="inner">
+        <div class="section-heading reveal">
+          <div class="eyebrow">What we take off your desk</div>
+          <h2>Support that keeps<br>business moving.</h2>
+          <p class="section-intro">Practical, professional assistance shaped around the way you work. Choose the support you need, when you need it.</p>
+        </div>
+        <div class="services-grid reveal">
+          <article class="service"><span class="service-number">01 /</span><h3>Executive Assistance</h3><p>Calendar coordination, inbox management, meeting arrangements, travel planning and day-to-day executive support.</p></article>
+          <article class="service"><span class="service-number">02 /</span><h3>Administrative Support</h3><p>Document preparation, data capturing, record keeping, presentations and organised office administration.</p></article>
+          <article class="service"><span class="service-number">03 /</span><h3>Business Coordination</h3><p>Follow-ups, supplier communication, research, project coordination and the small details that keep plans on track.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section statement">
+      <div class="inner reveal">
+        <div class="eyebrow">A little more breathing room</div>
+        <h2>Less time managing the to-do list. More time building what’s next.</h2>
+        <p>Professional, personable and dependable support — delivered virtually, with the attention to detail your business deserves.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="inner contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Your next step</div>
+          <h2>Let’s make work<br>feel lighter.</h2>
+          <p class="contact-copy">Tell us a little about your business and the kind of support you’re looking for. We’d love to help you create more space for the work that matters.</p>
+        </div>
+        <div class="contact-panel reveal">
+          <strong>Ready when you are.</strong>
+          <p>Get in touch to discuss a virtual assistant arrangement that works for you.</p>
+          <!-- Replace the placeholder details below with your official business contact information before publishing. -->
+          <p><b>Email:</b> <a href="mailto:info@theexecutivedesk.co.za">info@theexecutivedesk.co.za</a></p>
+          <p><b>Phone / WhatsApp:</b> <a href="tel:0502034391">0502034391</a></p>
+          <p><b>Website:</b> <a href="https://www.theexecutivedesk.co.za" target="_blank" rel="noopener">www.theexecutivedesk.co.za</a></p>
+          <a class="button" href="mailto:info@theexecutivedesk.co.za">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> THE EXECUTIVE DESK. ALL RIGHTS RESERVED.</span>
+      <span>BEIGE · BLACK · GOLD</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navlinks');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '×' : '☰';
+    });
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
